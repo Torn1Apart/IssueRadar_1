@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Локальный поиск похожих задач GitHub">
+    <title>Issue Radar — поиск похожих задач</title>
+    <link rel="stylesheet" href="/assets/style.css">
+    <script src="/assets/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"><span></span></span>
+          <span>Issue Radar</span>
+        </div>
+        <p class="source" id="source">Загрузка данных…</p>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <div class="intro">
+        <h1>Поиск похожих задач</h1>
+        <p>Вставь заголовок или описание бага, чтобы найти до пяти похожих задач в индексе.</p>
+      </div>
+
+      <div class="columns">
+        <section class="panel query-panel" aria-labelledby="query-heading">
+          <h2 id="query-heading">Новый запрос</h2>
+          <form id="search-form">
+            <div class="field">
+              <label for="title">Заголовок</label>
+              <input id="title" name="title" type="text" placeholder="Например, ошибка при чтении CSV" aria-describedby="input-error">
+            </div>
+            <div class="field">
+              <label for="body">Описание</label>
+              <textarea id="body" name="body" rows="5" placeholder="Опиши симптомы или вставь текст ошибки" aria-describedby="input-error"></textarea>
+            </div>
+            <div class="field">
+              <label for="repository">Репозиторий</label>
+              <select id="repository" name="repo">
+                <option value="">Все репозитории</option>
+              </select>
+            </div>
+            <p class="input-error" id="input-error" role="alert" hidden></p>
+            <button class="primary-button" type="submit" id="search-button">Найти похожие задачи</button>
+          </form>
+          <div class="examples" id="examples" hidden>
+            <h3>Примеры запросов</h3>
+            <ul class="example-list" id="example-list"></ul>
+          </div>
+        </section>
+
+        <section class="panel results-panel" aria-labelledby="results-heading">
+          <div class="results-header">
+            <div>
+              <h2 id="results-heading">Результаты</h2>
+              <p id="index-info" class="index-info" hidden></p>
+            </div>
+            <p class="duration" id="duration" hidden></p>
+          </div>
+          <p id="result-status" class="result-status" role="status" aria-atomic="true">Здесь появятся похожие задачи.</p>
+          <ol class="results-list" id="results-list" aria-label="Найденные задачи" hidden></ol>
+        </section>
+      </div>
+      <noscript><p class="noscript">Включи JavaScript в браузере, чтобы пользоваться поиском.</p></noscript>
+    </main>
+  </body>
+</html>
